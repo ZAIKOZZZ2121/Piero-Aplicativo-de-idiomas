@@ -1,13 +1,23 @@
 <resources>
-        <string name="app_name">ZaikoLing</string>
-
-        <string name="titulo_inicio">ZaikoLing</string>
-
-        <string name="descripcion_inicio">Aprende idiomas mediante tarjetas de memoria y ejercicios de escucha.</string>
-
-        <string name="btn_configurar">Configurar aprendizaje</string>
-
-        <string name="btn_listening">Ejercicio de escucha</string>
-
-        <string name="btn_tarjetas">Practicar tarjetas</string>
-</resources>
+    <string name="app_name">ZaikoLing</string>
+    <string name="titulo_inicio">ZaikoLing</string>
+    <string name="descripcion_inicio">Aprende idiomas mediante tarjetas de memoria y ejercicios de escucha.</string>
+    <string name="btn_configurar">Configurar aprendizaje</string>
+    <string name="btn_listening">Ejercicio de escucha</string>
+    <string name="btn_tarjetas">Practicar tarjetas</string>
+    <string name="titulo_configuracion">Configurar aprendizaje</string>
+    <string name="label_nombre">Nombre del estudiante</string>
+    <string name="hint_nombre">Ingrese su nombre</string>
+    <string name="label_idioma">Seleccione el idioma</string>
+    <string name="label_nivel">Seleccione su nivel</string>
+    <string name="nivel_principiante">Principiante</string>
+    <string name="nivel_intermedio">Intermedio</string>
+    <string name="nivel_avanzado">Avanzado</string>
+    <string name="label_repaso">Deseo repasar palabras</string>
+    <string name="btn_comenzar">Comenzar aprendizaje</string>
+    <string-array name="idiomas">
+        <item>Seleccione un idioma</item>
+        <item>Inglés</item>
+        <item>Francés</item>
+        <item>Portugués</item>
+    </string-array></resources>
