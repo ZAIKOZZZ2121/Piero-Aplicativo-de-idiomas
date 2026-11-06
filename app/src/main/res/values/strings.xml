@@ -29,4 +29,6 @@
     <string name="respuesta_goodbye">Goodbye</string>
     <string name="label_repetir">Necesito repetir el ejercicio</string>
     <string name="btn_evaluar">Evaluar respuesta</string>
+    <string name="titulo_tarjetas">Mis tarjetas de aprendizaje</string>
+    <string name="descripcion_tarjetas">Selecciona una palabra para conocer su significado.</string>
 </resources>
