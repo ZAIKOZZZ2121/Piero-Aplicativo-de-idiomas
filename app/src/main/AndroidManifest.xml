@@ -25,6 +25,10 @@
             android:name=".controller.ConfigurarAprendizajeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.EjercicioListeningActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

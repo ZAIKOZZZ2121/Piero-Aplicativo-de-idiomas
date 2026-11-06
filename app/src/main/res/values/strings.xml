@@ -20,4 +20,13 @@
         <item>Inglés</item>
         <item>Francés</item>
         <item>Portugués</item>
-    </string-array></resources>
+    </string-array>
+    <string name="titulo_listening">Ejercicio de escucha</string>
+    <string name="pregunta_listening">Escucha y selecciona la respuesta correcta.</string>
+    <string name="btn_reproducir">Reproducir audio</string>
+    <string name="hint_respuesta">Escribe tu respuesta</string>
+    <string name="respuesta_hello">Hello</string>
+    <string name="respuesta_goodbye">Goodbye</string>
+    <string name="label_repetir">Necesito repetir el ejercicio</string>
+    <string name="btn_evaluar">Evaluar respuesta</string>
+</resources>

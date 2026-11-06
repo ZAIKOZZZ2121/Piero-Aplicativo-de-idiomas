@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.udh.zaikoling.R;
 public class MainActivity extends AppCompatActivity {
     Button btnConfigurar;
+    Button btnListening;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -22,12 +23,20 @@ public class MainActivity extends AppCompatActivity {
                     systemBars.left,
                     systemBars.top,
                     systemBars.right,
-                    systemBars.bottom
-            );return insets;});
+                    systemBars.bottom);
+            return insets;});
         btnConfigurar = findViewById(R.id.btnConfigurar);
         btnConfigurar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(
                         MainActivity.this,
-                        ConfigurarAprendizajeActivity.class);startActivity(intent);}});}}
+                        ConfigurarAprendizajeActivity.class);
+                startActivity(intent);}});
+        btnListening = findViewById(R.id.btnListening);
+        btnListening.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(
+                        MainActivity.this,
+                        EjercicioListeningActivity.class);startActivity(intent);}});}}
