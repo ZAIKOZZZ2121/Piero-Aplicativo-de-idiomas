@@ -1,4 +1,5 @@
 package com.udh.zaikoling.view;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -7,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.udh.zaikoling.R;
 import com.udh.zaikoling.model.Tarjeta;
+import com.udh.zaikoling.controller.DetalleTarjetaActivity;
 import java.util.List;
 public class TarjetaAdapter extends RecyclerView.Adapter<TarjetaAdapter.TarjetaViewHolder> {
     private List<Tarjeta> listaTarjetas;
@@ -22,7 +24,15 @@ public class TarjetaAdapter extends RecyclerView.Adapter<TarjetaAdapter.TarjetaV
     public void onBindViewHolder(@NonNull TarjetaViewHolder holder, int position) {
         Tarjeta tarjeta = listaTarjetas.get(position);
         holder.tvPalabra.setText(tarjeta.getPalabra());
-        holder.tvTraduccion.setText(tarjeta.getTraduccion());}
+        holder.tvTraduccion.setText(tarjeta.getTraduccion());
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(view.getContext(), DetalleTarjetaActivity.class);
+                intent.putExtra("palabra", tarjeta.getPalabra());
+                intent.putExtra("traduccion", tarjeta.getTraduccion());
+                intent.putExtra("ejemplo", tarjeta.getEjemplo());
+                view.getContext().startActivity(intent);}});}
     @Override
     public int getItemCount() {
         return listaTarjetas.size();}
