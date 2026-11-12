@@ -5,36 +5,46 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:padding="24dp">
+    android:padding="24dp"
+    android:background="@color/fondo">
     <TextView
         android:id="@+id/tvTitulo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/titulo_inicio"
-        android:textSize="28sp"
+        android:textSize="32sp"
         android:textStyle="bold"
-        android:layout_marginBottom="15dp" />
+        android:textColor="@color/azul_oscuro"
+        android:layout_marginBottom="12dp" />
     <TextView
         android:id="@+id/tvDescripcion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/descripcion_inicio"
         android:textSize="16sp"
+        android:textColor="@color/texto"
         android:gravity="center"
-        android:layout_marginBottom="30dp" /> />
-
+        android:layout_marginBottom="35dp" />
     <Button
         android:id="@+id/btnConfigurar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/btn_configurar" />
+        android:text="@string/btn_configurar"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/azul_principal"
+        android:layout_marginBottom="15dp" />
     <Button
         android:id="@+id/btnListening"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/btn_listening" />
+        android:text="@string/btn_listening"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/azul_principal"
+        android:layout_marginBottom="15dp" />
     <Button
         android:id="@+id/btnTarjetas"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/btn_tarjetas" /></LinearLayout>
+        android:text="@string/btn_tarjetas"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/azul_principal" /></LinearLayout>
