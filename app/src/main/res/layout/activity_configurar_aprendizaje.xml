@@ -6,66 +6,84 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="24dp">
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/titulo_configuracion"
-            android:textSize="23sp"
+            android:textSize="28sp"
             android:textStyle="bold"
-            android:layout_marginBottom="20dp" />
+            android:textColor="@color/azul_oscuro"
+            android:layout_marginBottom="25dp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/label_nombre" />
+            android:text="@string/label_nombre"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/azul_oscuro" />
         <EditText
             android:id="@+id/etNombre"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/hint_nombre"
-            android:inputType="textPersonName" />
+            android:inputType="textPersonName"
+            android:textColor="@color/azul_oscuro"
+            android:layout_marginTop="5dp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/label_idioma"
-            android:layout_marginTop="15dp" />
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/azul_oscuro"
+            android:layout_marginTop="22dp" />
         <Spinner
             android:id="@+id/spIdioma"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:entries="@array/idiomas" />
+            android:entries="@array/idiomas"
+            android:layout_marginTop="5dp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/label_nivel"
-            android:layout_marginTop="15dp" />
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/azul_oscuro"
+            android:layout_marginTop="22dp" />
         <RadioGroup
             android:id="@+id/rgNivel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-            <RadioButton
+            android:orientation="vertical"
+            android:layout_marginTop="5dp"><RadioButton
                 android:id="@+id/rbPrincipiante"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/nivel_principiante" />
-            <RadioButton
+                android:text="@string/nivel_principiante"
+                android:textColor="@color/texto" /><RadioButton
                 android:id="@+id/rbIntermedio"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/nivel_intermedio" />
-            <RadioButton
+                android:text="@string/nivel_intermedio"
+                android:textColor="@color/texto" /><RadioButton
                 android:id="@+id/rbAvanzado"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/nivel_avanzado" /></RadioGroup>
-        <CheckBox
+                android:text="@string/nivel_avanzado"
+                android:textColor="@color/texto" /></RadioGroup><CheckBox
             android:id="@+id/cbRepaso"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/label_repaso" />
+            android:text="@string/label_repaso"
+            android:textColor="@color/texto"
+            android:layout_marginTop="12dp" />
         <Button
             android:id="@+id/btnGuardarConfiguracion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_comenzar" /></LinearLayout></ScrollView>
+            android:text="@string/btn_comenzar"
+            android:backgroundTint="@color/azul_principal"
+            android:textColor="@color/white"
+            android:layout_marginTop="25dp" /></LinearLayout></ScrollView>

@@ -6,53 +6,68 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="24dp">
         <TextView
             android:id="@+id/tvTituloListening"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/titulo_listening"
-            android:textSize="23sp"
-            android:textStyle="bold" />
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/azul_oscuro"
+            android:layout_marginBottom="20dp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/pregunta_listening"
-            android:layout_marginTop="20dp" />
+            android:textSize="16sp"
+            android:textColor="@color/texto"
+            android:layout_marginBottom="15dp" />
         <Button
             android:id="@+id/btnReproducir"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_reproducir" />
+            android:text="@string/btn_reproducir"
+            android:backgroundTint="@color/azul_principal"
+            android:textColor="@color/white" />
         <EditText
             android:id="@+id/etRespuesta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/hint_respuesta"
-            android:inputType="text" />
+            android:inputType="text"
+            android:textColor="@color/azul_oscuro"
+            android:layout_marginTop="20dp" />
         <RadioGroup
             android:id="@+id/rgRespuesta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginTop="15dp">
             <RadioButton
                 android:id="@+id/rbHello"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/respuesta_hello" />
+                android:text="@string/respuesta_hello"
+                android:textColor="@color/texto" />
             <RadioButton
                 android:id="@+id/rbGoodbye"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/respuesta_goodbye" />
-        </RadioGroup>
+                android:text="@string/respuesta_goodbye"
+                android:textColor="@color/texto" /></RadioGroup>
         <CheckBox
             android:id="@+id/cbRepetirAudio"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/label_repetir" />
+            android:text="@string/label_repetir"
+            android:textColor="@color/texto"
+            android:layout_marginTop="10dp" />
         <Button
             android:id="@+id/btnEvaluar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_evaluar" /></LinearLayout></ScrollView>
+            android:text="@string/btn_evaluar"
+            android:backgroundTint="@color/azul_principal"
+            android:textColor="@color/white"
+            android:layout_marginTop="20dp" /></LinearLayout></ScrollView>

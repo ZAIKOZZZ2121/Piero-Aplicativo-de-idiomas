@@ -15,6 +15,10 @@
     <string name="nivel_avanzado">Avanzado</string>
     <string name="label_repaso">Deseo repasar palabras</string>
     <string name="btn_comenzar">Comenzar aprendizaje</string>
+    <string name="titulo_detalle_tarjeta">DETALLE DE TARJETA</string>
+    <string name="label_palabra_detalle">Palabra:</string>
+    <string name="label_traduccion_detalle">Traducción:</string>
+    <string name="label_ejemplo_detalle">Ejemplo:</string>
     <string-array name="idiomas">
         <item>Seleccione un idioma</item>
         <item>Inglés</item>

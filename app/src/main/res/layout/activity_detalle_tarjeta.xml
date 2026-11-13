@@ -3,47 +3,54 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="24dp">
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="DETALLE DE TARJETA"
-        android:textSize="24sp"
+        android:text="@string/titulo_detalle_tarjeta"
+        android:textSize="28sp"
         android:textStyle="bold"
+        android:textColor="@color/azul_oscuro"
         android:gravity="center"
-        android:layout_marginBottom="30dp"/>
+        android:layout_marginBottom="30dp" />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Palabra:"
+        android:text="@string/label_palabra_detalle"
         android:textStyle="bold"
-        android:textSize="18sp"/>
+        android:textSize="18sp"
+        android:textColor="@color/azul_oscuro" />
     <TextView
         android:id="@+id/tvPalabraDetalle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="22sp"
-        android:layout_marginBottom="20dp"/>
+        android:textColor="@color/texto"
+        android:layout_marginBottom="20dp" />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Traducción:"
+        android:text="@string/label_traduccion_detalle"
         android:textStyle="bold"
-        android:textSize="18sp"/>
+        android:textSize="18sp"
+        android:textColor="@color/azul_oscuro" />
     <TextView
         android:id="@+id/tvTraduccionDetalle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="22sp"
-        android:layout_marginBottom="20dp"/>
+        android:textColor="@color/texto"
+        android:layout_marginBottom="20dp" />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Ejemplo:"
+        android:text="@string/label_ejemplo_detalle"
         android:textStyle="bold"
-        android:textSize="18sp"/>
+        android:textSize="18sp"
+        android:textColor="@color/azul_oscuro" />
     <TextView
         android:id="@+id/tvEjemploDetalle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="18sp"/></LinearLayout>
+        android:textSize="18sp"
+        android:textColor="@color/texto" /></LinearLayout>
