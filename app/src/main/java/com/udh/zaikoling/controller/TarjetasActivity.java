@@ -4,20 +4,50 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.udh.zaikoling.R;
-import com.udh.zaikoling.model.ListaTarjetas;
+import com.udh.zaikoling.model.AppDatabase;
 import com.udh.zaikoling.model.Tarjeta;
+import com.udh.zaikoling.model.TarjetaDAO;
+import com.udh.zaikoling.model.TarjetaEntity;
 import com.udh.zaikoling.view.TarjetaAdapter;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 public class TarjetasActivity extends AppCompatActivity {
     RecyclerView rvTarjetas;
     TarjetaAdapter adaptador;
-    List<Tarjeta> listaTarjetas;
+    AppDatabase db;
+    TarjetaDAO tarjetaDAO;
+    ExecutorService executor = Executors.newSingleThreadExecutor();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tarjetas);
         rvTarjetas = findViewById(R.id.rvTarjetas);
         rvTarjetas.setLayoutManager(new LinearLayoutManager(this));
-        listaTarjetas = ListaTarjetas.obtenerTarjetas();
-        adaptador = new TarjetaAdapter(listaTarjetas);
-        rvTarjetas.setAdapter(adaptador);}}
+        db = AppDatabase.getInstance(this);
+        tarjetaDAO = db.tarjetaDAO();
+        cargarTarjetas();}
+    private void cargarTarjetas() {
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                List<TarjetaEntity> tarjetasBD = tarjetaDAO.listar();
+                List<Tarjeta> listaTarjetas = new ArrayList<>();
+                for (TarjetaEntity entity : tarjetasBD) {
+                    Tarjeta tarjeta = new Tarjeta(
+                            entity.palabra,
+                            entity.traduccion,
+                            entity.ejemplo
+                    );
+                    listaTarjetas.add(tarjeta);}
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        adaptador = new TarjetaAdapter(listaTarjetas);
+                        rvTarjetas.setAdapter(adaptador);
+                    }});}});}
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();}}
