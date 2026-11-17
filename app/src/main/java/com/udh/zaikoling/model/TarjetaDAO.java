@@ -8,12 +8,12 @@ import java.util.List;
 @Dao
 public interface TarjetaDAO {
     @Insert
-    void insertar(TarjetaEntity tarjeta);
+    long insertar(TarjetaEntity tarjeta);
     @Update
-    void actualizar(TarjetaEntity tarjeta);
+    int actualizar(TarjetaEntity tarjeta);
     @Delete
-    void eliminar(TarjetaEntity tarjeta);
-    @Query("SELECT * FROM tarjetas")
+    int eliminar(TarjetaEntity tarjeta);
+    @Query("SELECT * FROM tarjetas ORDER BY palabra")
     List<TarjetaEntity> listar();
     @Query("SELECT * FROM tarjetas WHERE id = :id")
     TarjetaEntity buscarPorId(int id);}
