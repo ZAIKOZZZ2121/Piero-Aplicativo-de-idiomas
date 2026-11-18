@@ -5,6 +5,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.udh.zaikoling.R;
 import com.udh.zaikoling.model.AppDatabase;
+import com.udh.zaikoling.model.ListaTarjetas;
 import com.udh.zaikoling.model.Tarjeta;
 import com.udh.zaikoling.model.TarjetaDAO;
 import com.udh.zaikoling.model.TarjetaEntity;
@@ -33,20 +34,30 @@ public class TarjetasActivity extends AppCompatActivity {
             @Override
             public void run() {
                 List<TarjetaEntity> tarjetasBD = tarjetaDAO.listar();
+                if (tarjetasBD.isEmpty()) {
+                    List<Tarjeta> tarjetasIniciales =
+                            ListaTarjetas.obtenerTarjetas();
+                    for (Tarjeta tarjeta : tarjetasIniciales) {
+                        TarjetaEntity entity = new TarjetaEntity();
+                        entity.palabra = tarjeta.getPalabra();
+                        entity.traduccion = tarjeta.getTraduccion();
+                        entity.ejemplo = tarjeta.getEjemplo();
+                        entity.nivel = tarjeta.getNivel();
+                        tarjetaDAO.insertar(entity);}
+                    tarjetasBD = tarjetaDAO.listar();}
                 List<Tarjeta> listaTarjetas = new ArrayList<>();
                 for (TarjetaEntity entity : tarjetasBD) {
                     Tarjeta tarjeta = new Tarjeta(
                             entity.palabra,
                             entity.traduccion,
-                            entity.ejemplo
-                    );
+                            entity.ejemplo,
+                            entity.nivel);
                     listaTarjetas.add(tarjeta);}
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         adaptador = new TarjetaAdapter(listaTarjetas);
-                        rvTarjetas.setAdapter(adaptador);
-                    }});}});}
+                        rvTarjetas.setAdapter(adaptador);}});}});}
     @Override
     protected void onDestroy() {
         super.onDestroy();
