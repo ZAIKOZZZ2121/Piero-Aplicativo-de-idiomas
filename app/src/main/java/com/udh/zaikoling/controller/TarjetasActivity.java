@@ -1,5 +1,7 @@
 package com.udh.zaikoling.controller;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -15,6 +17,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 public class TarjetasActivity extends AppCompatActivity {
+
     RecyclerView rvTarjetas;
     TarjetaAdapter adaptador;
     AppDatabase db;
@@ -30,6 +33,16 @@ public class TarjetasActivity extends AppCompatActivity {
         tarjetaDAO = db.tarjetaDAO();
         cargarTarjetas();}
     private void cargarTarjetas() {
+        SharedPreferences preferencias = getSharedPreferences(
+                "configuracion_aprendizaje",
+                MODE_PRIVATE);
+        String nivelSeleccionado = preferencias.getString("nivel", "");
+        if (nivelSeleccionado.isEmpty()) {
+            Toast.makeText(this,
+                    "Primero configure su nivel de aprendizaje",
+                    Toast.LENGTH_LONG).show();
+            finish();
+            return;}
         executor.execute(new Runnable() {
             @Override
             public void run() {
@@ -43,10 +56,11 @@ public class TarjetasActivity extends AppCompatActivity {
                         entity.traduccion = tarjeta.getTraduccion();
                         entity.ejemplo = tarjeta.getEjemplo();
                         entity.nivel = tarjeta.getNivel();
-                        tarjetaDAO.insertar(entity);}
-                    tarjetasBD = tarjetaDAO.listar();}
+                        tarjetaDAO.insertar(entity);}}
+                List<TarjetaEntity> tarjetasNivel =
+                        tarjetaDAO.listarPorNivel(nivelSeleccionado);
                 List<Tarjeta> listaTarjetas = new ArrayList<>();
-                for (TarjetaEntity entity : tarjetasBD) {
+                for (TarjetaEntity entity : tarjetasNivel) {
                     Tarjeta tarjeta = new Tarjeta(
                             entity.palabra,
                             entity.traduccion,
@@ -56,6 +70,10 @@ public class TarjetasActivity extends AppCompatActivity {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
+                        if (listaTarjetas.isEmpty()) {
+                            Toast.makeText(TarjetasActivity.this,
+                                    "No hay tarjetas para este nivel",
+                                    Toast.LENGTH_LONG).show();}
                         adaptador = new TarjetaAdapter(listaTarjetas);
                         rvTarjetas.setAdapter(adaptador);}});}});}
     @Override
