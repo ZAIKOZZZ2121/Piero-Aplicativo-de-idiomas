@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/fondo">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gestionar mis tarjetas"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/azul_oscuro"
+        android:gravity="center"
+        android:padding="12dp" />
+    <EditText
+        android:id="@+id/etPalabra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingrese la palabra"
+        android:inputType="textCapSentences"
+        android:layout_marginTop="10dp" />
+    <EditText
+        android:id="@+id/etTraduccion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingrese la traducción"
+        android:inputType="textCapSentences" />
+    <EditText
+        android:id="@+id/etEjemplo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingrese un ejemplo"
+        android:inputType="textCapSentences"
+        android:minLines="2"
+        android:gravity="top" />
+    <Spinner
+        android:id="@+id/spNivelTarjeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
+    <Button
+        android:id="@+id/btnGuardarTarjeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Guardar tarjeta"
+        android:layout_marginTop="12dp" />
+    <Button
+        android:id="@+id/btnLimpiarFormulario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Limpiar formulario" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mis palabras registradas"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/azul_oscuro"
+        android:layout_marginTop="18dp"
+        android:layout_marginBottom="8dp" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMisTarjetas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" /></LinearLayout>

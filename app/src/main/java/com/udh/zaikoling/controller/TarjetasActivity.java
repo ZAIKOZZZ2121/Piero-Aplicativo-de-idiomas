@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 public class TarjetasActivity extends AppCompatActivity {
-
     RecyclerView rvTarjetas;
     TarjetaAdapter adaptador;
     AppDatabase db;
@@ -62,6 +61,7 @@ public class TarjetasActivity extends AppCompatActivity {
                 List<Tarjeta> listaTarjetas = new ArrayList<>();
                 for (TarjetaEntity entity : tarjetasNivel) {
                     Tarjeta tarjeta = new Tarjeta(
+                            entity.id,
                             entity.palabra,
                             entity.traduccion,
                             entity.ejemplo,
