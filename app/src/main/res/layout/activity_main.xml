@@ -55,4 +55,12 @@
         android:textColor="@color/white"
         android:backgroundTint="@color/azul_oscuro"
         android:layout_marginTop="15dp" />
+    <Button
+        android:id="@+id/btnProgreso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mi progreso"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/azul_oscuro"
+        android:layout_marginTop="15dp" />
 </LinearLayout>

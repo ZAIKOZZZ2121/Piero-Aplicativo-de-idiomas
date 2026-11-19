@@ -40,6 +40,9 @@
         <activity
             android:name=".controller.GestionarTarjetasActivity"
             android:exported="false" />
+        <activity
+            android:name=".controller.ProgresoActivity"
+            android:exported="false" />
 
     </application>
 
