@@ -18,4 +18,7 @@ public interface TarjetaDAO {
     @Query("SELECT * FROM tarjetas WHERE id = :id")
     TarjetaEntity buscarPorId(int id);
     @Query("SELECT * FROM tarjetas WHERE nivel = :nivel ORDER BY palabra")
-    List<TarjetaEntity> listarPorNivel(String nivel);}
+    List<TarjetaEntity> listarPorNivel(String nivel);
+    @Query("SELECT * FROM tarjetas WHERE fechaProximoRepaso = 0 OR fechaProximoRepaso <= :fechaActual ORDER BY palabra")
+    List<TarjetaEntity> listarTarjetasParaRepasar(long fechaActual);
+}

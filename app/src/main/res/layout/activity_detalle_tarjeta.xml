@@ -27,6 +27,11 @@
         android:textSize="22sp"
         android:textColor="@color/texto"
         android:layout_marginBottom="20dp" />
+    <Button
+        android:id="@+id/btnMostrarTraduccion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mostrar traducción" />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -40,7 +45,8 @@
         android:layout_height="wrap_content"
         android:textSize="22sp"
         android:textColor="@color/texto"
-        android:layout_marginBottom="20dp" />
+        android:layout_marginBottom="20dp"
+        android:visibility="gone" />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -53,4 +59,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="18sp"
-        android:textColor="@color/texto" /></LinearLayout>
+        android:textColor="@color/texto"
+        android:layout_marginBottom="30dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="¿Recordaste la palabra?"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/azul_oscuro"
+        android:gravity="center"
+        android:layout_marginBottom="12dp" />
+    <Button
+        android:id="@+id/btnNoRecorde"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No recordé" />
+    <Button
+        android:id="@+id/btnSiRecorde"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sí recordé"
+        android:layout_marginTop="10dp" /></LinearLayout>
