@@ -37,6 +37,13 @@
             android:name=".controller.DetalleTarjetaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.GestionarTarjetasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".controller.ProgresoActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

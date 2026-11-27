@@ -1,5 +1,6 @@
 package com.udh.zaikoling.controller;
 import com.udh.zaikoling.R;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -15,6 +16,7 @@ public class ConfigurarAprendizajeActivity extends AppCompatActivity {
     RadioGroup rgNivel;
     CheckBox cbRepaso;
     Button btnGuardarConfiguracion;
+    SharedPreferences preferencias;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -24,6 +26,10 @@ public class ConfigurarAprendizajeActivity extends AppCompatActivity {
         rgNivel = findViewById(R.id.rgNivel);
         cbRepaso = findViewById(R.id.cbRepaso);
         btnGuardarConfiguracion = findViewById(R.id.btnGuardarConfiguracion);
+        preferencias = getSharedPreferences(
+                "configuracion_aprendizaje",
+                MODE_PRIVATE);
+        cargarConfiguracion();
         btnGuardarConfiguracion.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -35,12 +41,41 @@ public class ConfigurarAprendizajeActivity extends AppCompatActivity {
                 if (spIdioma.getSelectedItemPosition() == 0) {
                     Toast.makeText(ConfigurarAprendizajeActivity.this,
                             "Seleccione un idioma",
-                            Toast.LENGTH_SHORT).show();return;}
-                if (rgNivel.getCheckedRadioButtonId() == -1) {
+                            Toast.LENGTH_SHORT).show();
+                    return;}
+                int idNivel = rgNivel.getCheckedRadioButtonId();
+                if (idNivel == -1) {
                     Toast.makeText(ConfigurarAprendizajeActivity.this,
                             "Seleccione su nivel de aprendizaje",
-                            Toast.LENGTH_SHORT).show();return;}
+                            Toast.LENGTH_SHORT).show();
+                    return;}
                 String idioma = spIdioma.getSelectedItem().toString();
+                String nivel = "";
+                if (idNivel == R.id.rbPrincipiante) {
+                    nivel = "Principiante";
+                } else if (idNivel == R.id.rbIntermedio) {
+                    nivel = "Intermedio";
+                } else if (idNivel == R.id.rbAvanzado) {
+                    nivel = "Avanzado";}
+                SharedPreferences.Editor editor = preferencias.edit();
+                editor.putString("nombre", nombre);
+                editor.putString("idioma", idioma);
+                editor.putInt("posicionIdioma",
+                        spIdioma.getSelectedItemPosition());
+                editor.putString("nivel", nivel);
+                editor.putInt("idNivel", idNivel);
+                editor.putBoolean("repaso", cbRepaso.isChecked());
+                editor.apply();
                 Toast.makeText(ConfigurarAprendizajeActivity.this,
-                        "Configuración completada para " + nombre,
-                        Toast.LENGTH_LONG).show();}});}}
+                        "Configuración guardada correctamente",
+                        Toast.LENGTH_LONG).show();}});}
+    private void cargarConfiguracion() {
+        String nombre = preferencias.getString("nombre", "");
+        int posicionIdioma = preferencias.getInt("posicionIdioma", 0);
+        int idNivel = preferencias.getInt("idNivel", -1);
+        boolean repaso = preferencias.getBoolean("repaso", false);
+        etNombre.setText(nombre);
+        spIdioma.setSelection(posicionIdioma);
+        if (idNivel != -1) {
+            rgNivel.check(idNivel);}
+        cbRepaso.setChecked(repaso);}}

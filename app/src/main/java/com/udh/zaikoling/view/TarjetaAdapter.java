@@ -17,6 +17,7 @@ public class TarjetaAdapter extends RecyclerView.Adapter<TarjetaAdapter.TarjetaV
     @NonNull
     @Override
     public TarjetaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_tarjeta, parent, false);
         return new TarjetaViewHolder(vista);}
@@ -28,10 +29,14 @@ public class TarjetaAdapter extends RecyclerView.Adapter<TarjetaAdapter.TarjetaV
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(view.getContext(), DetalleTarjetaActivity.class);
+                Intent intent = new Intent(
+                        view.getContext(),
+                        DetalleTarjetaActivity.class);
+                intent.putExtra("id", tarjeta.getId());
                 intent.putExtra("palabra", tarjeta.getPalabra());
                 intent.putExtra("traduccion", tarjeta.getTraduccion());
                 intent.putExtra("ejemplo", tarjeta.getEjemplo());
+                intent.putExtra("nivel", tarjeta.getNivel());
                 view.getContext().startActivity(intent);}});}
     @Override
     public int getItemCount() {

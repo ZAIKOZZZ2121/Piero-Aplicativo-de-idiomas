@@ -46,4 +46,21 @@
         android:layout_height="wrap_content"
         android:text="@string/btn_tarjetas"
         android:textColor="@color/white"
-        android:backgroundTint="@color/azul_principal" /></LinearLayout>
+        android:backgroundTint="@color/azul_principal" />
+    <Button
+        android:id="@+id/btnMisTarjetas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mis tarjetas"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/azul_oscuro"
+        android:layout_marginTop="15dp" />
+    <Button
+        android:id="@+id/btnProgreso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mi progreso"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/azul_oscuro"
+        android:layout_marginTop="15dp" />
+</LinearLayout>

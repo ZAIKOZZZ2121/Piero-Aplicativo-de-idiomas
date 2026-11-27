@@ -1,13 +1,29 @@
 package com.udh.zaikoling.model;
 public class Tarjeta {
+    private int id;
     private String palabra;
     private String traduccion;
     private String ejemplo;
-    public Tarjeta(String palabra, String traduccion, String ejemplo) {
+    private String nivel;
+
+    public Tarjeta(String palabra, String traduccion, String ejemplo, String nivel) {
         this.palabra = palabra;
         this.traduccion = traduccion;
         this.ejemplo = ejemplo;
+        this.nivel = nivel;
     }
+    public Tarjeta(int id, String palabra, String traduccion, String ejemplo, String nivel) {
+        this.id = id;
+        this.palabra = palabra;
+        this.traduccion = traduccion;
+        this.ejemplo = ejemplo;
+        this.nivel = nivel;
+    }
+
+    public int getId() {
+        return id;
+    }
+
     public String getPalabra() {
         return palabra;
     }
@@ -16,4 +32,6 @@ public class Tarjeta {
     }
     public String getEjemplo() {
         return ejemplo;
-    }}
+    }
+    public String getNivel() {
+        return nivel;}}
