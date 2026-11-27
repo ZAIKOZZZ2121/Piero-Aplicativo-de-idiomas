@@ -11,7 +11,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Mi progreso"
+            android:text="Mi progreso de hoy"
             android:textColor="@color/azul_oscuro"
             android:textSize="26sp"
             android:textStyle="bold"
@@ -20,7 +20,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Resumen de tu aprendizaje"
+            android:text="Resumen de tu aprendizaje diario"
             android:textColor="@color/texto"
             android:textSize="16sp"
             android:gravity="center"
@@ -28,7 +28,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Total de ejercicios"
+            android:text="Total de ejercicios de hoy"
             android:textColor="@color/texto"
             android:textSize="16sp"/>
         <TextView
@@ -43,7 +43,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Respuestas correctas"
+            android:text="Respuestas correctas de hoy"
             android:textColor="@color/texto"
             android:textSize="16sp"/>
         <TextView
@@ -58,7 +58,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Respuestas incorrectas"
+            android:text="Respuestas incorrectas de hoy"
             android:textColor="@color/texto"
             android:textSize="16sp"/>
         <TextView
@@ -73,7 +73,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Porcentaje de aciertos"
+            android:text="Porcentaje de aciertos de hoy"
             android:textColor="@color/texto"
             android:textSize="16sp"/>
         <TextView
@@ -84,19 +84,72 @@
             android:textColor="@color/azul_principal"
             android:textSize="30sp"
             android:textStyle="bold"
-            android:layout_marginBottom="24dp"/>
+            android:layout_marginBottom="28dp"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Actividad de esta semana"
+            android:text="Estadísticas de esta semana"
             android:textColor="@color/azul_oscuro"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:layout_marginBottom="8dp"/>
+            android:layout_marginBottom="16dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ejercicios realizados esta semana"
+            android:textColor="@color/texto"
+            android:textSize="16sp"/>
         <TextView
             android:id="@+id/tvEjerciciosSemana"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Ejercicios realizados: 0"
+            android:text="0"
+            android:textColor="@color/azul_principal"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Respuestas correctas de la semana"
             android:textColor="@color/texto"
-            android:textSize="17sp"/></LinearLayout></ScrollView>
+            android:textSize="16sp"/>
+        <TextView
+            android:id="@+id/tvCorrectasSemana"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="@color/azul_principal"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Respuestas incorrectas de la semana"
+            android:textColor="@color/texto"
+            android:textSize="16sp"/>
+        <TextView
+            android:id="@+id/tvIncorrectasSemana"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="@color/azul_principal"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Precisión semanal"
+            android:textColor="@color/texto"
+            android:textSize="16sp"/>
+        <TextView
+            android:id="@+id/tvPrecisionSemanal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0%"
+            android:textColor="@color/azul_principal"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="20dp"/></LinearLayout></ScrollView>
