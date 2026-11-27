@@ -15,7 +15,8 @@ public class TarjetaService {
         if (!nivel.equals("Principiante")
                 && !nivel.equals("Intermedio")
                 && !nivel.equals("Avanzado")) {
-            return "El nivel seleccionado no es válido.";}return null;}
+            return "El nivel seleccionado no es válido.";}
+        return null;}
     public boolean existeDuplicado(
             String palabra,
             String nivel,
@@ -28,4 +29,21 @@ public class TarjetaService {
                     && tarjeta.palabra.trim().equalsIgnoreCase(palabra.trim())
                     && tarjeta.nivel.equalsIgnoreCase(nivel)) {
                 return true;}}
-        return false;}}
+        return false;}
+    public void registrarRepaso(
+            TarjetaEntity tarjeta,
+            boolean respuestaCorrecta) {
+        long fechaActual = System.currentTimeMillis();
+        tarjeta.fechaUltimoRepaso = fechaActual;
+        if (respuestaCorrecta) {
+            if (tarjeta.intervaloDias == 0) {
+                tarjeta.intervaloDias = 1;
+            } else if (tarjeta.intervaloDias == 1) {
+                tarjeta.intervaloDias = 3;
+            } else if (tarjeta.intervaloDias == 3) {
+                tarjeta.intervaloDias = 7;} else {
+                tarjeta.intervaloDias = 15;}
+        } else {
+            tarjeta.intervaloDias = 1;}
+        tarjeta.fechaProximoRepaso = fechaActual
+                + (tarjeta.intervaloDias * 24L * 60L * 60L * 1000L);}}

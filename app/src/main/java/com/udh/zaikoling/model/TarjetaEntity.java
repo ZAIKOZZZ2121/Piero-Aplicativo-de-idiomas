@@ -13,4 +13,12 @@ public class TarjetaEntity {
     public String ejemplo;
     @NonNull
     @ColumnInfo(name = "nivel", defaultValue = "'Basico'")
-    public String nivel;}
+    public String nivel;
+    @ColumnInfo(name = "fechaUltimoRepaso", defaultValue = "0")
+    public long fechaUltimoRepaso;
+
+    @ColumnInfo(name = "fechaProximoRepaso", defaultValue = "0")
+    public long fechaProximoRepaso;
+    @ColumnInfo(name = "intervaloDias", defaultValue = "0")
+    public int intervaloDias;
+}

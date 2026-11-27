@@ -55,24 +55,26 @@ public class TarjetasActivity extends AppCompatActivity {
                         entity.traduccion = tarjeta.getTraduccion();
                         entity.ejemplo = tarjeta.getEjemplo();
                         entity.nivel = tarjeta.getNivel();
-                        tarjetaDAO.insertar(entity);}}
-                List<TarjetaEntity> tarjetasNivel =
-                        tarjetaDAO.listarPorNivel(nivelSeleccionado);
+                        tarjetaDAO.insertar(entity);}
+                    tarjetasBD = tarjetaDAO.listar();}
                 List<Tarjeta> listaTarjetas = new ArrayList<>();
-                for (TarjetaEntity entity : tarjetasNivel) {
-                    Tarjeta tarjeta = new Tarjeta(
-                            entity.id,
-                            entity.palabra,
-                            entity.traduccion,
-                            entity.ejemplo,
-                            entity.nivel);
-                    listaTarjetas.add(tarjeta);}
+                for (TarjetaEntity entity : tarjetasBD) {
+
+                    if (nivelSeleccionado.equals(entity.nivel)) {
+                        Tarjeta tarjeta = new Tarjeta(
+                                entity.id,
+                                entity.palabra,
+                                entity.traduccion,
+                                entity.ejemplo,
+                                entity.nivel,
+                                entity.fechaProximoRepaso);
+                        listaTarjetas.add(tarjeta);}}
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         if (listaTarjetas.isEmpty()) {
                             Toast.makeText(TarjetasActivity.this,
-                                    "No hay tarjetas para este nivel",
+                                    "No hay tarjetas registradas para este nivel",
                                     Toast.LENGTH_LONG).show();}
                         adaptador = new TarjetaAdapter(listaTarjetas);
                         rvTarjetas.setAdapter(adaptador);}});}});}

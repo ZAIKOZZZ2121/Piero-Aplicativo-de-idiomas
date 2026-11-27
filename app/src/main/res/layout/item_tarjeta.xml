@@ -19,5 +19,19 @@
         android:layout_height="wrap_content"
         android:textSize="16sp"
         android:textColor="#333333"
-        android:paddingTop="5dp" /></LinearLayout>
-
+        android:paddingTop="5dp" />
+    <TextView
+        android:id="@+id/tvNivel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="13sp"
+        android:textColor="#666666"
+        android:paddingTop="8dp" />
+    <TextView
+        android:id="@+id/tvEstadoRepaso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:paddingTop="6dp" />
+</LinearLayout>

@@ -26,6 +26,23 @@ public class TarjetaAdapter extends RecyclerView.Adapter<TarjetaAdapter.TarjetaV
         Tarjeta tarjeta = listaTarjetas.get(position);
         holder.tvPalabra.setText(tarjeta.getPalabra());
         holder.tvTraduccion.setText(tarjeta.getTraduccion());
+        holder.tvNivel.setText("Nivel: " + tarjeta.getNivel());
+        long fechaActual = System.currentTimeMillis();
+        long fechaProximoRepaso = tarjeta.getFechaProximoRepaso();
+        if (fechaProximoRepaso == 0 || fechaProximoRepaso <= fechaActual) {
+            holder.tvEstadoRepaso.setText("Pendiente de repaso");
+            holder.tvEstadoRepaso.setTextColor(
+                    holder.itemView.getContext().getColor(android.R.color.holo_green_dark));
+        } else {
+            long diferencia = fechaProximoRepaso - fechaActual;
+
+            long milisegundosPorDia = 24L * 60L * 60L * 1000L;
+
+            long diasRestantes = (diferencia + milisegundosPorDia - 1)
+                    / milisegundosPorDia;
+            holder.tvEstadoRepaso.setText("Disponible en " + diasRestantes + " días");
+            holder.tvEstadoRepaso.setTextColor(
+                    holder.itemView.getContext().getColor(android.R.color.holo_blue_dark));}
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -44,7 +61,11 @@ public class TarjetaAdapter extends RecyclerView.Adapter<TarjetaAdapter.TarjetaV
     public static class TarjetaViewHolder extends RecyclerView.ViewHolder {
         TextView tvPalabra;
         TextView tvTraduccion;
+        TextView tvNivel;
+        TextView tvEstadoRepaso;
         public TarjetaViewHolder(@NonNull View itemView) {
             super(itemView);
             tvPalabra = itemView.findViewById(R.id.tvPalabra);
-            tvTraduccion = itemView.findViewById(R.id.tvTraduccion);}}}
+            tvTraduccion = itemView.findViewById(R.id.tvTraduccion);
+            tvNivel = itemView.findViewById(R.id.tvNivel);
+            tvEstadoRepaso = itemView.findViewById(R.id.tvEstadoRepaso);}}}

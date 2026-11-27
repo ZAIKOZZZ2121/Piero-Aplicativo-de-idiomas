@@ -7,10 +7,8 @@ import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 @Database(
-        entities = {
-                TarjetaEntity.class,
-                ResultadoListeningEntity.class},
-        version = 3,
+        entities = {TarjetaEntity.class, ResultadoListeningEntity.class},
+        version = 4,
         exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract TarjetaDAO tarjetaDAO();
@@ -32,6 +30,12 @@ public abstract class AppDatabase extends RoomDatabase {
                             "correcto INTEGER NOT NULL, " +
                             "nivel TEXT, " +
                             "fecha INTEGER NOT NULL)");}};
+    static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {database.execSQL(
+                    "ALTER TABLE tarjetas ADD COLUMN fechaUltimoRepaso INTEGER NOT NULL DEFAULT 0");database.execSQL(
+                    "ALTER TABLE tarjetas ADD COLUMN fechaProximoRepaso INTEGER NOT NULL DEFAULT 0");database.execSQL(
+                    "ALTER TABLE tarjetas ADD COLUMN intervaloDias INTEGER NOT NULL DEFAULT 0");}};
     public static AppDatabase getInstance(Context ctx) {
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {
@@ -39,9 +43,7 @@ public abstract class AppDatabase extends RoomDatabase {
                     INSTANCE = Room.databaseBuilder(
                                     ctx.getApplicationContext(),
                                     AppDatabase.class,
-                                    "zaikoling.db")
-                            .addMigrations(
+                                    "zaikoling.db").addMigrations(
                                     MIGRATION_1_2,
-                                    MIGRATION_2_3)
-                            .build();}}}
-        return INSTANCE;}}
+                                    MIGRATION_2_3,
+                                    MIGRATION_3_4).build();}}}return INSTANCE;}}
