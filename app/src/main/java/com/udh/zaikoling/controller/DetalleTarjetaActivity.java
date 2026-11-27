@@ -6,6 +6,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.udh.zaikoling.R;
 import com.udh.zaikoling.model.AppDatabase;
+import com.udh.zaikoling.model.RepasoTarjetaDAO;
+import com.udh.zaikoling.model.RepasoTarjetaEntity;
 import com.udh.zaikoling.model.TarjetaDAO;
 import com.udh.zaikoling.model.TarjetaEntity;
 import com.udh.zaikoling.service.TarjetaService;
@@ -21,6 +23,7 @@ public class DetalleTarjetaActivity extends AppCompatActivity {
     int idTarjeta;
     AppDatabase db;
     TarjetaDAO tarjetaDAO;
+    RepasoTarjetaDAO repasoTarjetaDAO;
     TarjetaService tarjetaService;
     ExecutorService executor = Executors.newSingleThreadExecutor();
     @Override
@@ -42,17 +45,26 @@ public class DetalleTarjetaActivity extends AppCompatActivity {
         tvEjemploDetalle.setText(ejemplo);
         db = AppDatabase.getInstance(this);
         tarjetaDAO = db.tarjetaDAO();
+        repasoTarjetaDAO = db.repasoTarjetaDAO();
         tarjetaService = new TarjetaService();
         btnMostrarTraduccion.setOnClickListener(v -> {
             tvTraduccionDetalle.setVisibility(TextView.VISIBLE);});
         btnNoRecorde.setOnClickListener(v -> registrarResultado(false));
         btnSiRecorde.setOnClickListener(v -> registrarResultado(true));}
     private void registrarResultado(boolean respuestaCorrecta) {
+        btnNoRecorde.setEnabled(false);
+        btnSiRecorde.setEnabled(false);
         executor.execute(() -> {
             TarjetaEntity tarjeta = tarjetaDAO.buscarPorId(idTarjeta);
             if (tarjeta != null) {
                 tarjetaService.registrarRepaso(tarjeta, respuestaCorrecta);
                 tarjetaDAO.actualizar(tarjeta);
+                RepasoTarjetaEntity repaso = new RepasoTarjetaEntity();
+                repaso.idTarjeta = tarjeta.id;
+                repaso.palabra = tarjeta.palabra;
+                repaso.recordo = respuestaCorrecta;
+                repaso.fecha = System.currentTimeMillis();
+                repasoTarjetaDAO.insertar(repaso);
                 runOnUiThread(() -> {
                     String mensaje;
                     if (respuestaCorrecta) {
@@ -62,14 +74,18 @@ public class DetalleTarjetaActivity extends AppCompatActivity {
                     Toast.makeText(
                             DetalleTarjetaActivity.this,
                             mensaje,
-                            Toast.LENGTH_LONG).show();
+                            Toast.LENGTH_LONG
+                    ).show();
                     finish();});
             } else {
-                runOnUiThread(() -> Toast.makeText(
-                        DetalleTarjetaActivity.this,
-                        "No se encontró la tarjeta.",
-                        Toast.LENGTH_SHORT
-                ).show());}});}
+                runOnUiThread(() -> {
+                    btnNoRecorde.setEnabled(true);
+                    btnSiRecorde.setEnabled(true);
+                    Toast.makeText(
+                            DetalleTarjetaActivity.this,
+                            "No se encontró la tarjeta.",
+                            Toast.LENGTH_SHORT
+                    ).show();});}});}
     @Override
     protected void onDestroy() {
         super.onDestroy();

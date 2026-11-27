@@ -5,7 +5,6 @@ import androidx.room.Query;
 import java.util.List;
 @Dao
 public interface ResultadoListeningDAO {
-
     @Insert
     long insertar(ResultadoListeningEntity resultado);
     @Query("SELECT * FROM resultados_listening ORDER BY fecha DESC")
