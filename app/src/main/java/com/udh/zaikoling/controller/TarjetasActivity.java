@@ -36,10 +36,15 @@ public class TarjetasActivity extends AppCompatActivity {
                 "configuracion_aprendizaje",
                 MODE_PRIVATE);
         String nivelSeleccionado = preferencias.getString("nivel", "");
+        boolean modoRepaso = getIntent().getBooleanExtra(
+                "modoRepaso",
+                false);
         if (nivelSeleccionado.isEmpty()) {
-            Toast.makeText(this,
+            Toast.makeText(
+                    this,
                     "Primero configure su nivel de aprendizaje",
-                    Toast.LENGTH_LONG).show();
+                    Toast.LENGTH_LONG
+            ).show();
             finish();
             return;}
         executor.execute(new Runnable() {
@@ -55,29 +60,45 @@ public class TarjetasActivity extends AppCompatActivity {
                         entity.traduccion = tarjeta.getTraduccion();
                         entity.ejemplo = tarjeta.getEjemplo();
                         entity.nivel = tarjeta.getNivel();
-                        tarjetaDAO.insertar(entity);}
-                    tarjetasBD = tarjetaDAO.listar();}
-                List<Tarjeta> listaTarjetas = new ArrayList<>();
-                for (TarjetaEntity entity : tarjetasBD) {
 
-                    if (nivelSeleccionado.equals(entity.nivel)) {
-                        Tarjeta tarjeta = new Tarjeta(
-                                entity.id,
-                                entity.palabra,
-                                entity.traduccion,
-                                entity.ejemplo,
-                                entity.nivel,
-                                entity.fechaProximoRepaso);
-                        listaTarjetas.add(tarjeta);}}
+                        tarjetaDAO.insertar(entity);}}
+                List<TarjetaEntity> tarjetasSeleccionadas;
+                if (modoRepaso) {
+                    long fechaActual = System.currentTimeMillis();
+                    tarjetasSeleccionadas =
+                            tarjetaDAO.listarTarjetasParaRepasarPorNivel(
+                                    fechaActual,
+                                    nivelSeleccionado);
+                } else {
+                    tarjetasSeleccionadas =
+                            tarjetaDAO.listarPorNivel(nivelSeleccionado);}
+                List<Tarjeta> listaTarjetas = new ArrayList<>();
+                for (TarjetaEntity entity : tarjetasSeleccionadas) {
+                    Tarjeta tarjeta = new Tarjeta(
+                            entity.id,
+                            entity.palabra,
+                            entity.traduccion,
+                            entity.ejemplo,
+                            entity.nivel,
+                            entity.fechaProximoRepaso);
+                    listaTarjetas.add(tarjeta);}
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         if (listaTarjetas.isEmpty()) {
-                            Toast.makeText(TarjetasActivity.this,
-                                    "No hay tarjetas registradas para este nivel",
-                                    Toast.LENGTH_LONG).show();}
+                            String mensaje;
+                            if (modoRepaso) {
+                                mensaje = "No tienes palabras pendientes de repaso";
+                            } else {
+                                mensaje = "No hay tarjetas registradas para este nivel";}
+                            Toast.makeText(
+                                    TarjetasActivity.this,
+                                    mensaje,
+                                    Toast.LENGTH_LONG
+                            ).show();}
                         adaptador = new TarjetaAdapter(listaTarjetas);
-                        rvTarjetas.setAdapter(adaptador);}});}});}
+                        rvTarjetas.setAdapter(adaptador);
+                    }});}});}
     @Override
     protected void onDestroy() {
         super.onDestroy();
