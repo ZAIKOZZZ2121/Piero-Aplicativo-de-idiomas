@@ -45,12 +45,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Guardar tarjeta"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/azul_principal"
         android:layout_marginTop="12dp" />
     <Button
         android:id="@+id/btnLimpiarFormulario"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Limpiar formulario" />
+        android:text="Limpiar formulario"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/azul_principal" />
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

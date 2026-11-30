@@ -6,16 +6,14 @@
     android:padding="12dp"
     android:layout_marginBottom="8dp"
     android:background="@color/white">
-
     <TextView
         android:id="@+id/tvPalabra"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Word"
-        android:textColor="@color/texto"
+        android:textColor="@color/azul_oscuro"
         android:textSize="18sp"
         android:textStyle="bold" />
-
     <TextView
         android:id="@+id/tvTraduccion"
         android:layout_width="match_parent"
@@ -23,7 +21,6 @@
         android:text="Traducción"
         android:textColor="@color/texto"
         android:textSize="15sp" />
-
     <TextView
         android:id="@+id/tvNivel"
         android:layout_width="match_parent"
@@ -31,25 +28,24 @@
         android:text="Nivel"
         android:textColor="@color/azul_principal"
         android:textSize="13sp" />
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="end"
         android:layout_marginTop="8dp">
-
         <Button
             android:id="@+id/btnEditar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Editar" />
+            android:text="Editar"
+            android:textColor="@android:color/white"
+            android:backgroundTint="@color/azul_principal" />
 
         <Button
             android:id="@+id/btnEliminar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Eliminar" />
-    </LinearLayout>
-
-</LinearLayout>
+            android:text="Eliminar"
+            android:textColor="@android:color/white"
+            android:backgroundTint="@color/azul_oscuro" /></LinearLayout></LinearLayout>

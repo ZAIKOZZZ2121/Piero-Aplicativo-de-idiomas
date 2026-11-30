@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fillViewport="true">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -11,63 +12,98 @@
             android:id="@+id/tvTituloListening"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/titulo_listening"
+            android:text="Ejercicio de Listening"
             android:textSize="28sp"
             android:textStyle="bold"
             android:textColor="@color/azul_oscuro"
             android:layout_marginBottom="20dp" />
         <TextView
+            android:id="@+id/tvNumeroPregunta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/pregunta_listening"
+            android:text="Pregunta 1 de 3"
             android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/azul_principal"
+            android:layout_marginBottom="12dp" />
+        <TextView
+            android:id="@+id/tvPregunta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Escucha el audio y responde la pregunta."
+            android:textSize="18sp"
+            android:textStyle="bold"
             android:textColor="@color/texto"
-            android:layout_marginBottom="15dp" />
+            android:layout_marginBottom="20dp" />
         <Button
             android:id="@+id/btnReproducir"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_reproducir"
+            android:text="Reproducir audio"
             android:backgroundTint="@color/azul_principal"
             android:textColor="@color/white" />
-        <EditText
-            android:id="@+id/etRespuesta"
+        <Button
+            android:id="@+id/btnRepetirEjercicio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/hint_respuesta"
-            android:inputType="text"
-            android:textColor="@color/azul_oscuro"
-            android:layout_marginTop="20dp" />
+            android:text="Repetir audio"
+            android:backgroundTint="@color/azul_oscuro"
+            android:textColor="@color/white"
+            android:layout_marginTop="10dp" />
         <RadioGroup
             android:id="@+id/rgRespuesta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginTop="15dp">
+            android:layout_marginTop="24dp">
             <RadioButton
                 android:id="@+id/rbHello"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/respuesta_hello"
-                android:textColor="@color/texto" />
+                android:text="A. Hello"
+                android:textSize="16sp"
+                android:textColor="@color/texto"
+                android:padding="8dp" />
             <RadioButton
                 android:id="@+id/rbGoodbye"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/respuesta_goodbye"
-                android:textColor="@color/texto" /></RadioGroup>
-        <CheckBox
-            android:id="@+id/cbRepetirAudio"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/label_repetir"
-            android:textColor="@color/texto"
-            android:layout_marginTop="10dp" />
+                android:text="B. Goodbye"
+                android:textSize="16sp"
+                android:textColor="@color/texto"
+                android:padding="8dp" />
+            <RadioButton
+                android:id="@+id/rbThankYou"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="C. Thank you"
+                android:textSize="16sp"
+                android:textColor="@color/texto"
+                android:padding="8dp" />
+            <RadioButton
+                android:id="@+id/rbPlease"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="D. Please"
+                android:textSize="16sp"
+                android:textColor="@color/texto"
+                android:padding="8dp" /></RadioGroup>
         <Button
             android:id="@+id/btnEvaluar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_evaluar"
+            android:text="Comprobar respuesta"
             android:backgroundTint="@color/azul_principal"
             android:textColor="@color/white"
-            android:layout_marginTop="20dp" /></LinearLayout></ScrollView>
+            android:layout_marginTop="20dp" />
+        <TextView
+            android:id="@+id/tvResultado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/azul_oscuro"
+            android:gravity="center"
+            android:visibility="gone"
+            android:layout_marginTop="24dp" /></LinearLayout></ScrollView>
