@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="24dp"
+    android:background="@color/fondo">
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -31,7 +32,9 @@
         android:id="@+id/btnMostrarTraduccion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Mostrar traducción" />
+        android:text="Mostrar traducción"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/azul_principal" />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -74,10 +77,14 @@
         android:id="@+id/btnNoRecorde"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="No recordé" />
+        android:text="No recordé"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/azul_principal" />
     <Button
         android:id="@+id/btnSiRecorde"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Sí recordé"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/azul_oscuro"
         android:layout_marginTop="10dp" /></LinearLayout>
